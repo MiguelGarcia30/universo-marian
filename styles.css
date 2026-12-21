@@ -375,16 +375,108 @@ body {
     inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
 
-/* Animación de entrada al hacer scroll */
+/* Animaciones de entrada progresivas al hacer scroll */
 .reveal {
   opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translateY(42px) scale(0.975);
+  filter: blur(4px);
+  transition:
+    opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform, filter;
 }
 
 .reveal.is-visible {
   opacity: 1;
+  transform: translateY(0) scale(1);
+  filter: blur(0);
+}
+
+/* Elementos hijos que salen escalonados (stagger) */
+.stagger-item {
+  opacity: 0;
+  transform: translateY(26px);
+  transition:
+    opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: var(--stagger-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+.stagger-item.is-visible {
+  opacity: 1;
   transform: translateY(0);
+}
+
+.stagger-slide {
+  opacity: 0;
+  transform: translateX(28px) translateY(12px);
+  transition:
+    opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: var(--stagger-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+.stagger-slide.is-visible {
+  opacity: 1;
+  transform: translateX(0) translateY(0);
+}
+
+/* Zoom-out cinematográfico en portada y cierre */
+.hero-section .hero-photo,
+.closing-section .closing-photo {
+  transform: scale(1.1);
+  transition: transform 1.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hero-section.is-visible .hero-photo,
+.closing-section.is-visible .closing-photo {
+  transform: scale(1.01);
+}
+
+/* Dibujo animado de la línea vertical de la constelación */
+.constellation-timeline::before {
+  transform-origin: top center;
+  transform: scaleY(0);
+  transition: transform 1.3s cubic-bezier(0.16, 1, 0.3, 1) 0.15s;
+}
+
+.constellation-timeline.is-drawn::before {
+  transform: scaleY(1);
+}
+
+/* Dibujo animado de la constelación de Capricornio (SVG) */
+.capri-svg polyline {
+  stroke-dasharray: 820;
+  stroke-dashoffset: 820;
+  transition: stroke-dashoffset 2s cubic-bezier(0.22, 1, 0.36, 1) 0.2s;
+}
+
+#capricorn-section.is-visible .capri-svg polyline {
+  stroke-dashoffset: 0;
+}
+
+/* Destello de los nodos de la línea del tiempo al aparecer */
+.timeline-item .timeline-node {
+  transform: scale(0);
+  transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) 0.12s;
+}
+
+.timeline-item.is-visible .timeline-node {
+  transform: scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .stagger-item,
+  .stagger-slide {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    transition: none !important;
+  }
 }
 
 /* ============================================================

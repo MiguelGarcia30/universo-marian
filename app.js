@@ -49,8 +49,10 @@ document.addEventListener("DOMContentLoaded", () => {
   setText("letter-signature", CONFIG.carta.firma);
 
   const letterBody = document.getElementById("letter-body");
-  CONFIG.carta.parrafos.forEach((texto) => {
+  CONFIG.carta.parrafos.forEach((texto, idx) => {
     const p = document.createElement("p");
+    p.className = "stagger-item";
+    p.style.setProperty("--stagger-delay", `${idx * 110}ms`);
     p.textContent = texto;
     letterBody.appendChild(p);
   });
@@ -138,9 +140,10 @@ document.addEventListener("DOMContentLoaded", () => {
   let counterAnimated = false;
 
   const timelineContainer = document.getElementById("constellation-timeline");
-  CONFIG.lineaTiempo.hitos.forEach((hito) => {
+  CONFIG.lineaTiempo.hitos.forEach((hito, idx) => {
     const item = document.createElement("article");
-    item.className = "glass-card timeline-item";
+    item.className = "glass-card timeline-item stagger-slide";
+    item.style.setProperty("--stagger-delay", `${idx * 120}ms`);
     item.innerHTML = `
       <span class="timeline-node" aria-hidden="true"></span>
       <div class="timeline-top">
@@ -371,9 +374,10 @@ document.addEventListener("DOMContentLoaded", () => {
   // 6. CONSTELACIÓN DE CAPRICORNIO + GALERÍA CON LIGHTBOX
   // ------------------------------------------------------------
   const capriTraitsEl = document.getElementById("capri-traits");
-  CONFIG.capricornio.rasgos.forEach((rasgo) => {
+  CONFIG.capricornio.rasgos.forEach((rasgo, idx) => {
     const pill = document.createElement("span");
-    pill.className = "capri-trait-pill";
+    pill.className = "capri-trait-pill stagger-item";
+    pill.style.setProperty("--stagger-delay", `${idx * 110}ms`);
     pill.innerHTML = `${escapeHtml(rasgo.etiqueta)}: <strong>${escapeHtml(rasgo.valor)}</strong>`;
     capriTraitsEl.appendChild(pill);
   });
@@ -402,7 +406,8 @@ document.addEventListener("DOMContentLoaded", () => {
   CONFIG.capricornio.fotos.forEach((url, idx) => {
     const btn = document.createElement("button");
     btn.type = "button";
-    btn.className = "capri-photo-btn";
+    btn.className = "capri-photo-btn stagger-item";
+    btn.style.setProperty("--stagger-delay", `${idx * 95}ms`);
     btn.setAttribute("aria-label", `Ver foto ${idx + 1} en grande`);
     btn.innerHTML = `<img src="${url}" alt="Recuerdo Capricornio ${idx + 1}" loading="lazy" />`;
     btn.addEventListener("click", () => openLightbox(idx));
@@ -423,26 +428,60 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   // ------------------------------------------------------------
-  // 7. ANIMACIONES AL HACER SCROLL (REVEAL + CONTADOR)
+  // 7. ANIMACIONES AL HACER SCROLL (REVEAL + STAGGER + CONTADOR)
   // ------------------------------------------------------------
   function setupScrollReveal() {
-    const reveals = document.querySelectorAll(".reveal");
-    const observer = new IntersectionObserver(
+    // Escalonar elementos de portada, carta (firma) y cierre
+    [
+      "#hero-eyebrow",
+      "#hero-title",
+      "#hero-subtitle",
+      ".letter-footer",
+      "#closing-quote",
+      "#closing-subtitle",
+      "#closing-signature",
+    ].forEach((selector, i) => {
+      const el = document.querySelector(selector);
+      if (el) {
+        el.classList.add("stagger-item");
+        el.style.setProperty("--stagger-delay", `${(i % 3) * 130 + 120}ms`);
+      }
+    });
+
+    const sectionObserver = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             entry.target.classList.add("is-visible");
-            if (entry.target.id === "timeline-section" && !counterAnimated) {
-              counterAnimated = true;
-              animateCounter(daysCounterEl, targetDays, 1300);
+            if (entry.target.id === "timeline-section") {
+              timelineContainer.classList.add("is-drawn");
+              if (!counterAnimated) {
+                counterAnimated = true;
+                animateCounter(daysCounterEl, targetDays, 1400);
+              }
             }
+            sectionObserver.unobserve(entry.target);
           }
         });
       },
-      { threshold: 0.14 }
+      { threshold: 0.12, rootMargin: "0px 0px -30px 0px" }
     );
 
-    reveals.forEach((el) => observer.observe(el));
+    document.querySelectorAll(".reveal").forEach((el) => sectionObserver.observe(el));
+
+    const itemObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            itemObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.15, rootMargin: "0px 0px -24px 0px" }
+    );
+
+    document.querySelectorAll(".stagger-item, .stagger-slide").forEach((el) => itemObserver.observe(el));
   }
 
   // ------------------------------------------------------------

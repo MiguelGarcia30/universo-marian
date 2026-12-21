@@ -1,0 +1,1275 @@
+/* ============================================================
+   ESTILOS CÓSMICOS — UNIVERSO + AURORA BOREAL
+   Mobile-first, elegante, translúcido y fluido
+   ============================================================ */
+
+:root {
+  --bg-deep: #040714;
+  --bg-navy: #091026;
+  --glass-bg: rgba(11, 18, 38, 0.58);
+  --glass-bg-strong: rgba(10, 16, 34, 0.74);
+  --glass-border: rgba(167, 243, 208, 0.16);
+  --glass-border-violet: rgba(167, 139, 250, 0.22);
+
+  --text-primary: #f1f5f9;
+  --text-secondary: rgba(226, 232, 240, 0.78);
+  --text-muted: rgba(186, 204, 228, 0.58);
+
+  --aurora-emerald: #34d399;
+  --aurora-teal: #2dd4bf;
+  --aurora-cyan: #38bdf8;
+  --aurora-violet: #a78bfa;
+  --aurora-magenta: #c084fc;
+
+  --aurora-gradient: linear-gradient(135deg, #34d399 0%, #2dd4bf 38%, #38bdf8 68%, #a78bfa 100%);
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --radius-xl: 26px;
+  --radius-lg: 20px;
+  --radius-md: 14px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-deep);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: radial-gradient(ellipse at 50% 0%, #0d1b38 0%, #050918 55%, #03050d 100%);
+  overflow-x: hidden;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ============================================================
+   FONDO CANVAS + RESPLANDOR AMBIENTAL
+   ============================================================ */
+#universe-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.aurora-ambient-glow {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(60% 38% at 20% 12%, rgba(45, 212, 191, 0.14), transparent 70%),
+    radial-gradient(55% 40% at 82% 18%, rgba(167, 139, 250, 0.14), transparent 72%),
+    radial-gradient(70% 45% at 50% 95%, rgba(16, 185, 129, 0.08), transparent 75%);
+}
+
+/* ============================================================
+   PANTALLA DE APERTURA (ESTRELLA + AURORA)
+   ============================================================ */
+.intro-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28px;
+  text-align: center;
+  background: radial-gradient(circle at 50% 45%, rgba(14, 29, 58, 0.35), rgba(4, 7, 20, 0.72));
+  backdrop-filter: blur(2px);
+  transition: opacity 0.9s ease, transform 0.9s ease, visibility 0.9s ease;
+}
+
+.intro-screen.is-leaving {
+  opacity: 0;
+  transform: scale(1.04);
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.intro-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  max-width: 420px;
+}
+
+.eyebrow-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #a7f3d0;
+  background: rgba(52, 211, 153, 0.1);
+  border: 1px solid rgba(94, 234, 212, 0.25);
+  backdrop-filter: blur(10px);
+}
+
+.intro-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2.1rem, 7.5vw, 3rem);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  line-height: 1.12;
+  text-wrap: balance;
+  background: linear-gradient(180deg, #ffffff 0%, #d1fae5 60%, #c4b5fd 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.star-trigger {
+  position: relative;
+  width: 144px;
+  height: 144px;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 8px 0;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.star-trigger:hover {
+  transform: scale(1.06);
+}
+
+.star-trigger:active {
+  transform: scale(0.95);
+}
+
+.orbit {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid rgba(167, 243, 208, 0.28);
+}
+
+.orbit-outer {
+  inset: 0;
+  border-style: dashed;
+  border-color: rgba(167, 139, 250, 0.35);
+  animation: spinSlow 24s linear infinite;
+}
+
+.orbit-outer::after {
+  content: "";
+  position: absolute;
+  top: -3px;
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #5eead4;
+  box-shadow: 0 0 12px #5eead4;
+}
+
+.orbit-inner {
+  inset: 18px;
+  border-color: rgba(94, 234, 212, 0.35);
+  animation: spinReverse 16s linear infinite;
+}
+
+.orbit-inner::after {
+  content: "";
+  position: absolute;
+  bottom: -2.5px;
+  left: 50%;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #c4b5fd;
+  box-shadow: 0 0 10px #c4b5fd;
+}
+
+.star-glow {
+  position: absolute;
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(94, 234, 212, 0.45) 0%, rgba(167, 139, 250, 0.18) 55%, transparent 75%);
+  animation: pulseGlow 2.8s ease-in-out infinite;
+}
+
+.star-icon {
+  position: relative;
+  z-index: 2;
+  width: 54px;
+  height: 54px;
+  filter: drop-shadow(0 0 14px rgba(94, 234, 212, 0.65));
+  animation: floatStar 3.4s ease-in-out infinite;
+}
+
+.intro-subtitle {
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+  letter-spacing: 0.02em;
+}
+
+@keyframes spinSlow {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes spinReverse {
+  to { transform: rotate(-360deg); }
+}
+
+@keyframes pulseGlow {
+  0%, 100% { transform: scale(0.92); opacity: 0.7; }
+  50% { transform: scale(1.18); opacity: 1; }
+}
+
+@keyframes floatStar {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+/* ============================================================
+   BOTÓN FLOTANTE DE MÚSICA
+   ============================================================ */
+.floating-music-btn {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 25;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(94, 234, 212, 0.28);
+  background: rgba(8, 14, 30, 0.72);
+  backdrop-filter: blur(14px);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.floating-music-btn:hover {
+  border-color: rgba(94, 234, 212, 0.6);
+  transform: translateY(-1px);
+}
+
+.music-bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2.5px;
+  height: 12px;
+}
+
+.music-bars span {
+  width: 2.5px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--aurora-teal);
+  transition: height 0.2s ease;
+}
+
+.floating-music-btn.is-playing .music-bars span:nth-child(1) {
+  animation: eqBar 0.8s ease-in-out infinite;
+}
+.floating-music-btn.is-playing .music-bars span:nth-child(2) {
+  animation: eqBar 0.8s ease-in-out 0.2s infinite;
+  background: var(--aurora-cyan);
+}
+.floating-music-btn.is-playing .music-bars span:nth-child(3) {
+  animation: eqBar 0.8s ease-in-out 0.4s infinite;
+  background: var(--aurora-violet);
+}
+
+@keyframes eqBar {
+  0%, 100% { height: 4px; }
+  50% { height: 12px; }
+}
+
+/* ============================================================
+   CONTENEDOR PRINCIPAL MOBILE-FIRST
+   ============================================================ */
+.page-shell {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 448px;
+  margin: 0 auto;
+  padding: 16px 16px 56px;
+}
+
+.section {
+  margin-top: 44px;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.eyebrow {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #7dd3fc;
+  margin-bottom: 6px;
+}
+
+.eyebrow.small {
+  font-size: 10px;
+  margin-bottom: 2px;
+}
+
+.section-title {
+  font-family: var(--font-serif);
+  font-size: 2rem;
+  font-weight: 500;
+  line-height: 1.15;
+  color: #ffffff;
+}
+
+.section-subtitle {
+  margin-top: 8px;
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  max-width: 340px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.glass-card {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-xl);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow:
+    0 20px 50px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+/* Animación de entrada al hacer scroll */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ============================================================
+   1. PORTADA (HERO)
+   ============================================================ */
+.hero-section {
+  margin-top: 8px;
+}
+
+.hero-card {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 4.2;
+  border-radius: 30px;
+  overflow: hidden;
+  border: 1px solid rgba(167, 243, 208, 0.2);
+  box-shadow:
+    0 26px 60px rgba(0, 0, 0, 0.55),
+    0 0 40px rgba(45, 212, 191, 0.12);
+}
+
+.hero-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transform: scale(1.02);
+}
+
+.hero-gradient {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(4, 7, 20, 0.94) 0%,
+    rgba(6, 12, 30, 0.55) 38%,
+    rgba(4, 7, 20, 0.12) 72%,
+    rgba(4, 7, 20, 0.35) 100%
+  );
+}
+
+.hero-aurora-rim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(80% 30% at 50% 0%, rgba(52, 211, 153, 0.25), transparent 65%),
+    radial-gradient(70% 35% at 80% 100%, rgba(167, 139, 250, 0.2), transparent 70%);
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 28px 24px 30px;
+  text-align: center;
+}
+
+.hero-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2.35rem, 9vw, 3rem);
+  font-weight: 500;
+  line-height: 1.06;
+  margin-top: 4px;
+  text-wrap: balance;
+  background: linear-gradient(180deg, #ffffff 10%, #ccfbf1 85%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero-subtitle {
+  margin-top: 10px;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  max-width: 300px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.scroll-hint {
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  animation: bounceSubtle 2.4s ease-in-out infinite;
+}
+
+@keyframes bounceSubtle {
+  0%, 100% { transform: translateY(0); opacity: 0.65; }
+  50% { transform: translateY(4px); opacity: 1; }
+}
+
+/* ============================================================
+   2. UNA CANCIÓN PARA TI
+   ============================================================ */
+.music-card {
+  padding: 18px;
+}
+
+.music-top {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.album-cover-wrap {
+  position: relative;
+  width: 64px;
+  height: 64px;
+  flex-shrink: 0;
+}
+
+.album-cover {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.album-ring {
+  position: absolute;
+  inset: -3px;
+  border-radius: 19px;
+  background: var(--aurora-gradient);
+  z-index: -1;
+  opacity: 0.4;
+  filter: blur(6px);
+}
+
+.music-meta {
+  flex: 1;
+  min-width: 0;
+}
+
+.music-name {
+  font-size: 1.02rem;
+  font-weight: 600;
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.music-artist {
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+  margin-top: 2px;
+}
+
+.spotify-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 7px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 500;
+  color: #a7f3d0;
+  text-decoration: none;
+  background: rgba(16, 185, 129, 0.14);
+  border: 1px solid rgba(52, 211, 153, 0.28);
+  transition: background 0.2s ease;
+}
+
+.spotify-pill:hover {
+  background: rgba(16, 185, 129, 0.25);
+}
+
+.play-circle-btn {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  border: none;
+  background: var(--aurora-gradient);
+  color: #04101d;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(45, 212, 191, 0.35);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.play-circle-btn:hover {
+  transform: scale(1.06);
+  box-shadow: 0 10px 28px rgba(45, 212, 191, 0.5);
+}
+
+.play-circle-btn:active {
+  transform: scale(0.95);
+}
+
+.music-progress-wrap {
+  margin-top: 16px;
+}
+
+.progress-track {
+  position: relative;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: var(--aurora-gradient);
+  box-shadow: 0 0 12px rgba(45, 212, 191, 0.6);
+  transition: width 0.2s linear;
+}
+
+.time-row {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 6px;
+  font-size: 11px;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.demo-note {
+  margin-top: 10px;
+  font-size: 11px;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
+.demo-note code {
+  color: #99f6e4;
+  background: rgba(255, 255, 255, 0.08);
+  padding: 1px 5px;
+  border-radius: 5px;
+  font-size: 10.5px;
+}
+
+/* ============================================================
+   3. GALERÍA DE FOTOS DESLIZABLE
+   ============================================================ */
+.gallery-wrapper {
+  position: relative;
+}
+
+.gallery-counter {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 4;
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 500;
+  color: #ffffff;
+  background: rgba(5, 9, 22, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(10px);
+}
+
+.gallery-track {
+  display: flex;
+  gap: 14px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  padding-bottom: 6px;
+}
+
+.gallery-track::-webkit-scrollbar {
+  display: none;
+}
+
+.gallery-slide {
+  flex: 0 0 100%;
+  scroll-snap-align: center;
+  position: relative;
+  border-radius: 26px;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  border: 1px solid rgba(167, 243, 208, 0.18);
+  background: rgba(10, 16, 36, 0.7);
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.45);
+}
+
+.gallery-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.gallery-caption {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 36px 18px 18px;
+  background: linear-gradient(to top, rgba(4, 7, 20, 0.9) 0%, rgba(4, 7, 20, 0.35) 60%, transparent 100%);
+  font-size: 0.88rem;
+  color: #f8fafc;
+  text-align: center;
+}
+
+.gallery-controls {
+  margin-top: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+
+.gallery-arrow {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(12, 20, 42, 0.65);
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.gallery-arrow:hover {
+  border-color: rgba(94, 234, 212, 0.5);
+  background: rgba(20, 35, 68, 0.85);
+}
+
+.gallery-dots {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.gallery-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.24);
+  transition: width 0.28s ease, background 0.28s ease;
+}
+
+.gallery-dot.active {
+  width: 22px;
+  background: var(--aurora-gradient);
+  box-shadow: 0 0 10px rgba(45, 212, 191, 0.55);
+}
+
+/* ============================================================
+   4. CARTA DE CUMPLEAÑOS
+   ============================================================ */
+.letter-card {
+  position: relative;
+  padding: 28px 24px 30px;
+  overflow: hidden;
+}
+
+.letter-aurora-line {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--aurora-gradient);
+  opacity: 0.85;
+}
+
+.letter-greeting {
+  font-family: var(--font-serif);
+  font-size: 1.9rem;
+  font-weight: 500;
+  font-style: italic;
+  color: #ffffff;
+  margin-top: 6px;
+  margin-bottom: 18px;
+}
+
+.letter-body {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  font-size: 0.95rem;
+  line-height: 1.78;
+  color: var(--text-secondary);
+}
+
+.letter-footer {
+  margin-top: 26px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.letter-closing {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.letter-signature {
+  font-family: var(--font-serif);
+  font-size: 1.7rem;
+  font-style: italic;
+  color: #a7f3d0;
+  margin-top: 2px;
+}
+
+/* ============================================================
+   5. CONTADOR + LÍNEA DEL TIEMPO EN CONSTELACIÓN
+   ============================================================ */
+.counter-card {
+  padding: 26px 20px;
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.counter-number {
+  font-family: var(--font-serif);
+  font-size: 3.6rem;
+  font-weight: 600;
+  line-height: 1;
+  background: var(--aurora-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.counter-label {
+  margin-top: 6px;
+  font-size: 0.85rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+.counter-sub {
+  margin-top: 4px;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.counter-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 14px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 12px;
+  color: #d1fae5;
+  background: rgba(52, 211, 153, 0.1);
+  border: 1px solid rgba(94, 234, 212, 0.22);
+}
+
+.mini-star {
+  color: var(--aurora-teal);
+}
+
+.constellation-timeline {
+  position: relative;
+  padding-left: 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.constellation-timeline::before {
+  content: "";
+  position: absolute;
+  left: 8px;
+  top: 14px;
+  bottom: 14px;
+  width: 2px;
+  background: linear-gradient(
+    to bottom,
+    rgba(52, 211, 153, 0.8),
+    rgba(56, 189, 248, 0.65),
+    rgba(167, 139, 250, 0.75)
+  );
+  box-shadow: 0 0 12px rgba(45, 212, 191, 0.4);
+}
+
+.timeline-item {
+  position: relative;
+  padding: 16px;
+}
+
+.timeline-node {
+  position: absolute;
+  left: -25px;
+  top: 22px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #061024;
+  border: 2px solid #5eead4;
+  box-shadow: 0 0 14px rgba(94, 234, 212, 0.85);
+}
+
+.timeline-node::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border-radius: 50%;
+  background: #ffffff;
+}
+
+.timeline-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.timeline-thumb {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.timeline-date {
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  color: #5eead4;
+  text-transform: uppercase;
+}
+
+.timeline-title {
+  font-family: var(--font-serif);
+  font-size: 1.38rem;
+  font-weight: 500;
+  color: #ffffff;
+  line-height: 1.18;
+  margin-top: 2px;
+}
+
+.timeline-desc {
+  margin-top: 10px;
+  font-size: 0.88rem;
+  line-height: 1.65;
+  color: var(--text-secondary);
+}
+
+/* ============================================================
+   6. NOTA DE VOZ CON ONDA LUMINOSA
+   ============================================================ */
+.voice-card {
+  padding: 20px;
+}
+
+.voice-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.voice-play-btn {
+  width: 44px;
+  height: 44px;
+}
+
+.voice-meta {
+  flex: 1;
+  min-width: 0;
+}
+
+.voice-author {
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.voice-subtitle {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.voice-time {
+  font-size: 12px;
+  color: #99f6e4;
+  font-variant-numeric: tabular-nums;
+}
+
+.voice-waveform {
+  margin-top: 18px;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3px;
+  padding: 0 2px;
+  cursor: pointer;
+}
+
+.wave-bar {
+  flex: 1;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+  transition: background 0.25s ease, transform 0.2s ease, box-shadow 0.25s ease;
+}
+
+.wave-bar.is-played {
+  background: var(--aurora-gradient);
+  box-shadow: 0 0 8px rgba(45, 212, 191, 0.45);
+}
+
+.voice-waveform.is-playing .wave-bar.is-played {
+  animation: wavePulse 0.9s ease-in-out infinite alternate;
+}
+
+@keyframes wavePulse {
+  0% { transform: scaleY(0.82); }
+  100% { transform: scaleY(1.16); }
+}
+
+/* ============================================================
+   7. CONSTELACIÓN DE CAPRICORNIO + GALERÍA EXTRA
+   ============================================================ */
+.capri-card {
+  padding: 22px 20px 24px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.capri-constellation-wrap {
+  position: relative;
+  margin: 0 auto 12px;
+  max-width: 340px;
+}
+
+.capri-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.capri-star {
+  animation: capriTwinkle 3s ease-in-out infinite alternate;
+}
+
+.capri-star:nth-child(even) {
+  animation-delay: 1.2s;
+}
+
+@keyframes capriTwinkle {
+  0% { opacity: 0.65; }
+  100% { opacity: 1; }
+}
+
+.capri-symbol {
+  position: absolute;
+  top: 6px;
+  right: 10px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  color: #ccfbf1;
+  background: rgba(45, 212, 191, 0.14);
+  border: 1px solid rgba(94, 234, 212, 0.3);
+  box-shadow: 0 0 18px rgba(45, 212, 191, 0.25);
+}
+
+.capri-traits {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.capri-trait-pill {
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  background: rgba(15, 28, 56, 0.65);
+  border: 1px solid rgba(167, 243, 208, 0.2);
+  color: var(--text-secondary);
+}
+
+.capri-trait-pill strong {
+  color: #a7f3d0;
+  font-weight: 600;
+}
+
+.capri-description {
+  font-size: 0.92rem;
+  line-height: 1.72;
+  color: var(--text-secondary);
+}
+
+.capri-grid {
+  margin-top: 14px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.capri-photo-btn {
+  position: relative;
+  border: 1px solid rgba(167, 243, 208, 0.18);
+  border-radius: 18px;
+  overflow: hidden;
+  padding: 0;
+  aspect-ratio: 4 / 5;
+  background: rgba(10, 16, 36, 0.7);
+  cursor: pointer;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.capri-photo-btn:hover {
+  transform: translateY(-2px);
+  border-color: rgba(94, 234, 212, 0.55);
+}
+
+.capri-photo-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ============================================================
+   VISOR AMPLIADO (LIGHTBOX)
+   ============================================================ */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(3, 6, 18, 0.92);
+  backdrop-filter: blur(14px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.lightbox-img {
+  max-width: min(92vw, 440px);
+  max-height: 82vh;
+  border-radius: 20px;
+  object-fit: contain;
+  border: 1px solid rgba(167, 243, 208, 0.25);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+}
+
+.lightbox-close {
+  position: fixed;
+  top: 18px;
+  right: 18px;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(10, 18, 38, 0.85);
+  color: #ffffff;
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.lightbox-nav {
+  position: fixed;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(10, 18, 38, 0.8);
+  color: #ffffff;
+  font-size: 26px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.lightbox-nav.prev {
+  left: 12px;
+}
+
+.lightbox-nav.next {
+  right: 12px;
+}
+
+/* ============================================================
+   8. CIERRE BAJO LA AURORA
+   ============================================================ */
+.closing-section {
+  margin-top: 48px;
+}
+
+.closing-card {
+  position: relative;
+  border-radius: 30px;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  border: 1px solid rgba(167, 243, 208, 0.24);
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.55),
+    0 0 42px rgba(167, 139, 250, 0.14);
+}
+
+.closing-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.closing-gradient {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(4, 7, 20, 0.96) 0%,
+    rgba(6, 13, 32, 0.72) 48%,
+    rgba(4, 7, 20, 0.25) 100%
+  );
+}
+
+.closing-content {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 28px 24px 32px;
+  text-align: center;
+}
+
+.closing-star {
+  display: inline-block;
+  font-size: 1.3rem;
+  color: #5eead4;
+  text-shadow: 0 0 16px rgba(94, 234, 212, 0.8);
+  margin-bottom: 10px;
+}
+
+.closing-quote {
+  font-family: var(--font-serif);
+  font-size: 1.55rem;
+  font-style: italic;
+  line-height: 1.35;
+  color: #ffffff;
+}
+
+.closing-subtitle {
+  margin-top: 14px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #a7f3d0;
+}
+
+.closing-signature {
+  margin-top: 6px;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.footer-tiny {
+  margin-top: 24px;
+  text-align: center;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+@media (min-width: 640px) {
+  .page-shell {
+    padding-top: 28px;
+  }
+}
